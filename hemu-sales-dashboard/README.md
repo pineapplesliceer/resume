@@ -72,7 +72,7 @@ python 03_应用/build_dashboard.py
 
 ## 七、GitHub 仓库与在线访问
 
-- GitHub 仓库：`https://github.com/pineapplesliceer/hemu-sales-dashboard`（源码、脚本、数据说明均已推送）。
+- GitHub 仓库：`https://github.com/pineapplesliceer/resume/tree/main/hemu-sales-dashboard`（源码、脚本、数据说明均已推送；因令牌无建仓权限，托管在现有 resume 仓库的子目录中）。
 - 在线驾驶舱：`https://hemu-sales-dashboard.app.workbuddy.host/?sharecode=WWE3NXM2YH`（演示账号同上）。
 
 ---
