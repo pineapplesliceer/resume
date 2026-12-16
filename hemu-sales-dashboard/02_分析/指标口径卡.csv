@@ -1,0 +1,9 @@
+﻿id,name,definition,formula,numerator,denominator,scope,source,version,note
+M01,GMV（成交总额）,去重后已支付订单（含退款、不含取消）的实付金额合计,"Σ pay_amount，status∈{已完成,已退款}",Σ pay_amount,—,全量/可切片,orders.csv,v1,退款在发生月按正额计入GMV，净销售额中扣减；取消订单不计入
+M02,净销售额,去重后已完成且单价非0订单的实付金额合计,Σ pay_amount，status=已完成 且 unit_price>0,Σ pay_amount,—,全量/可切片,orders.csv,v1,退款、取消、0元异常单均不进入；v2退款回溯调整见口径卡M08
+M03,客单价,净销售额 / 有效订单数（按order_id去重）,净销售额 ÷ COUNT(DISTINCT order_id where 有效销售),净销售额,有效订单数,全量/可切片,orders.csv,v1,以订单为单位而非客户；多行订单只算1单
+M04,退款率（金额口径）,退款实付金额 / GMV,Σ pay_amount(已退款) ÷ GMV ×100%,退款金额,GMV,全量/可切片,orders.csv,v1,另有订单口径退款率=退款订单数/总订单数，二者不可混用
+M05,访客订单占比,customer_id为空的订单数 / 总订单数,COUNT(DISTINCT order_id where customer_id空) ÷ 总订单数,访客订单数,总订单数,全量/可切片,orders.csv,v1,访客不计入客户数与复购率分子分母，但计入GMV/净销售额
+M06,取消订单处理,取消订单不计入GMV与净销售额，单列统计,剔除 status=已取消 的行,—,—,全量/可切片,orders.csv,v1,备选方案：计入GMV再冲减。影响GMV约2%，净销售额不变；选择剔除以保持口径简洁
+M07,门店归属（含改名/闭店）,以store_id为唯一键，门店改名/闭店不改写历史归属,按 store_id 关联 stores.csv,—,—,全量,orders.csv + stores.csv,v1,S06自2027-01闭店，历史订单保留；如门店改名，新旧名称映射到同一store_id
+M08,跨月退款归属（v2变更）,v1退款计入退款发生月；v2回溯至原订单下单月,v1: 退款额记入 order_date 月；v2: 记入 refund_month_v2,退款金额,月份/门店,v2全量,orders.csv+orders_ext.csv,v2,数据无原订单日期字段：以同客户最近一笔更早已完成订单月份作可复算代理；无法回溯者单列

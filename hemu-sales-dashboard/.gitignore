@@ -1,0 +1,4 @@
+*.pyc
+__pycache__/
+.wbapp_*.genie
+*.genie
