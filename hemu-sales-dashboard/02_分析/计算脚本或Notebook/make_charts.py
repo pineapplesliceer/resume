@@ -35,8 +35,16 @@ COL = ['#2f7fb5','#5b6fd6','#37a58e','#e0a020','#d9534f','#8a6fd6','#2aa6c9','#7
 def save(fig, name):
     fig.set_size_inches(9, 4.6)
     fig.tight_layout()
-    fig.savefig(os.path.join(CHART,name), bbox_inches='tight', facecolor='white')
+    path = os.path.join(CHART, name)
+    fig.savefig(path, bbox_inches='tight', facecolor='white')
     plt.close(fig)
+    # 规格护栏：宽度≥1200px、保存 dpi≥150（饼图等紧凑布局会被 tight 裁窄）
+    from PIL import Image
+    im = Image.open(path)
+    if im.width < 1200:
+        h = round(im.height * 1200 / im.width)
+        im = im.resize((1200, h), Image.LANCZOS)
+        im.save(path, dpi=(180, 180))
     print('生成', name)
 
 # 图1 月度销售趋势
